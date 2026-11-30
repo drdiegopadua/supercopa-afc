@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avaliação · Supercopa AFC 2026</title>
+<meta name="description" content="Conte pra gente como foi a Supercopa 2026. Leva 2 minutos.">
+<meta property="og:title" content="Avalie a Supercopa AFC 2026">
+<meta property="og:description" content="Representantes e atletas: conte pra gente como foi. Leva 2 minutos.">
+<meta property="og:image" content="https://www.supercopaafc.com.br/novo/icone-512.png">
+<meta name="theme-color" content="#0f2462">
+<link rel="icon" href="novo/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2462;--royal:#1b52e0;--gold:#f4c542;--ink:#0d1b3d;--mute:#5d6b8a;--line:#dbe3f3;--bg:#eef3fc;--card:#fff;--ok:#16a34a;--err:#dc2626}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+.hero{background:radial-gradient(600px 300px at 85% 0%,#2f6bff,transparent 70%),linear-gradient(160deg,#1846e0,var(--navy));color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 64px max(18px,env(safe-area-inset-left,0px));position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;opacity:.07;background:repeating-linear-gradient(115deg,#fff 0 2px,transparent 2px 9px)}
+.hero .in{max-width:620px;margin:0 auto;position:relative}
+.hero img{height:54px;display:block}
+.tag{display:inline-block;margin-top:18px;font:700 11px Inter;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+h1{font:italic 800 44px/0.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin-top:6px;text-wrap:balance}
+h1 em{color:var(--gold);font-style:inherit}
+.hero p{margin-top:12px;opacity:.9;max-width:460px}
+main{max-width:620px;margin:-40px auto 0;padding:0 max(14px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));position:relative;display:flex;flex-direction:column;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;box-shadow:0 2px 10px rgba(15,36,98,.05);transition:border-color .2s,box-shadow .2s}
+.q.miss{border-color:var(--err);box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+.q h2{font:700 16px/1.3 Inter;display:flex;gap:10px;align-items:flex-start}
+.q h2 .nm{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:var(--navy);color:var(--gold);font:800 15px/26px "Barlow Condensed";text-align:center}
+.q .sub{color:var(--mute);font-size:13px;margin:4px 0 0 36px}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.opt button{flex:1 1 auto;min-height:46px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#f7f9fe;font:600 14px Inter;color:var(--ink);cursor:pointer;transition:all .15s}
+.opt button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.stars{display:flex;gap:6px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.stars button{width:48px;height:48px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stars svg{width:44px;height:44px;fill:#dfe6f5;transition:fill .12s,transform .12s}
+.stars button.on svg{fill:var(--gold)}
+.stars button:active svg{transform:scale(.88)}
+.stars .lbl{font:600 13px Inter;color:var(--mute);margin-left:4px;min-width:70px}
+.stars .na{margin-left:auto;min-height:40px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#f7f9fe;font:600 13px Inter;color:var(--mute);cursor:pointer;width:auto;height:auto}
+.stars .na.on{background:#e7ecf7;border-color:#9fb0d4;color:var(--ink)}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin-top:14px}
+.nps button{aspect-ratio:1;max-width:100%;border:1.5px solid var(--line);border-radius:10px;background:#f7f9fe;font:800 18px "Barlow Condensed";color:var(--ink);cursor:pointer;padding:0}
+.nps button.on{background:var(--gold);border-color:#d9a91f;color:var(--navy)}
+.npsl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:6px}
+select,textarea{width:100%;margin-top:14px;border:1.5px solid var(--line);border-radius:12px;background:#f7f9fe;font:15px Inter;color:var(--ink);padding:12px 14px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230f2462' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+select:focus,textarea:focus{outline:none;border-color:var(--royal);background:#fff}
+.brand{display:inline-flex;align-items:center;gap:6px;font-weight:800}
+.send{min-height:56px;border:0;border-radius:16px;background:var(--gold);color:var(--navy);font:italic 800 22px "Barlow Condensed";text-transform:uppercase;letter-spacing:.5px;cursor:pointer;box-shadow:0 6px 18px rgba(244,197,66,.45)}
+.send:disabled{opacity:.6}
+.msg{font-size:14px;text-align:center;color:var(--err);min-height:20px}
+.prog{position:sticky;top:0;z-index:5;height:4px;background:rgba(15,36,98,.08)}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.done{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:34px 22px;text-align:center}
+.done .ic{font-size:56px}
+.done h2{font:italic 800 34px/1 "Barlow Condensed";text-transform:uppercase;color:var(--navy);margin-top:10px}
+.done p{color:var(--mute);margin-top:10px}
+.done a{display:inline-block;margin-top:18px;color:var(--royal);font-weight:700;font-size:14px}
+.foot{text-align:center;color:var(--mute);font-size:12px}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<div class="prog"><i id="pg"></i></div>
+<header class="hero"><div class="in">
+  <img src="novo/logo-branco.png" alt="Supercopa AFC">
+  <span class="tag">Supercopa 2026 · Representantes e atletas</span>
+  <h1>Como foi a sua <em>Supercopa?</em></h1>
+  <p>Sua opinião ajuda a fazer a edição 2027 ainda melhor. São 2 minutos, quase tudo com um toque. As respostas são anônimas.</p>
+</div></header>
+
+<main>
+<form id="f" novalidate>
+<div style="display:flex;flex-direction:column;gap:14px">
+
+  <section class="q" data-k="perfil" data-req>
+    <h2><span class="nm">1</span>Você é</h2>
+    <div class="opt" data-single="perfil"><button type="button">Representante</button><button type="button">Atleta</button><button type="button">Comissão técnica</button></div>
+  </section>
+
+  <section class="q" data-k="equipe" data-req>
+    <h2><span class="nm">2</span>Sua equipe</h2>
+    <select id="equipe"><option value="">Escolha a equipe</option></select>
+  </section>
+
+  <section class="q" data-k="acolhimento" data-req>
+    <h2><span class="nm">3</span>Acolhimento</h2>
+    <p class="sub">Recepção, atenção da organização e como sua equipe foi tratada.</p>
+    <div class="stars" data-stars="acolhimento"></div>
+  </section>
+
+  <section class="q" data-k="videoCheck" data-req>
+    <h2><span class="nm">4</span>Vídeo check</h2>
+    <p class="sub">Funcionamento e confiança no sistema de revisão por vídeo.</p>
+    <div class="stars" data-stars="videoCheck" data-na="Não usei"></div>
+  </section>
+
+  <section class="q" data-k="bebidasCoroa" data-req>
+    <h2><span class="nm">5</span>Bebidas da Coroa</h2>
+    <p class="sub">Atendimento, variedade e preço.</p>
+    <div class="stars" data-stars="bebidasCoroa" data-na="Não consumi"></div>
+  </section>
+
+  <section class="q" data-k="pizzariaExpress" data-req>
+    <h2><span class="nm">6</span>Pizzaria Express</h2>
+    <p class="sub">Qualidade, atendimento e preço.</p>
+    <div class="stars" data-stars="pizzariaExpress" data-na="Não consumi"></div>
+  </section>
+
+  <section class="q" data-k="melhorEstrutura" data-req>
+    <h2><span class="nm">7</span>A estrutura da Supercopa é a melhor do Espírito Santo?</h2>
+    <div class="opt" data-single="melhorEstrutura"><button type="button">Sim, é a melhor</button><button type="button">Uma das melhores</button><button type="button">Não</button></div>
+  </section>
+
+  <section class="q" data-k="notaGeral" data-req>
+    <h2><span class="nm">8</span>Nota geral da Supercopa 2026</h2>
+    <div class="nps" id="nps"></div>
+    <div class="npsl"><span>0 · Muito ruim</span><span>10 · Excelente</span></div>
+  </section>
+
+  <section class="q">
+    <h2><span class="nm">9</span>Principais pontos positivos</h2>
+    <textarea id="positivos" maxlength="3000" placeholder="O que mais funcionou? (opcional)"></textarea>
+  </section>
+
+  <section class="q">
+    <h2><span class="nm">10</span>Principais pontos negativos</h2>
+    <textarea id="negativos" maxlength="3000" placeholder="O que precisa melhorar para 2027? (opcional)"></textarea>
+  </section>
+
+  <div class="msg" id="msg" role="alert"></div>
+  <button class="send" id="send" type="submit">Enviar avaliação</button>
+  <p class="foot">Supercopa AFC · Afonso Cláudio · ES</p>
+</div>
+</form>
+
+<div class="done" id="done" hidden>
+  <div class="ic">🏆</div>
+  <h2>Valeu demais!</h2>
+  <p>Sua avaliação foi registrada. Nos vemos na Supercopa 2027!</p>
+  <a href="#" id="again">Enviar outra resposta</a>
+</div>
+</main>
+
+<script>
+(function(){
+var API='https://hngwasixgyvnvfanpuax.supabase.co/functions/v1/api';
+var EQUIPES=['Alpha Vôlei','CT das Montanhas','CTVA Voleibol','Ctv Aravôlei','ES VÔLEI','Equipe UVI','MS Vôlei','RPB Volei','Super Vôlei','Supra Vôlei','Tiger volley','União vôlei','Outra / organização'];
+var R={}; // respostas
+var REQ=['perfil','equipe','acolhimento','videoCheck','bebidasCoroa','pizzariaExpress','melhorEstrutura','notaGeral'];
+var STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+var LBL=['','Ruim','Regular','Bom','Muito bom','Excelente'];
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+function sec(k){return $('.q[data-k="'+k+'"]')}
+function prog(){var n=REQ.filter(function(k){return k in R}).length;$('#pg').style.width=Math.round(n/REQ.length*100)+'%'}
+function set(k,v){R[k]=v;var s=sec(k);if(s)s.classList.remove('miss');prog()}
+
+var sel=$('#equipe');EQUIPES.forEach(function(e){var o=document.createElement('option');o.value=o.textContent=e;sel.appendChild(o)});
+sel.onchange=function(){if(sel.value)set('equipe',sel.value);else{delete R.equipe;prog()}};
+
+$$('[data-single]').forEach(function(g){var k=g.dataset.single;$$('button',g).forEach(function(b){b.onclick=function(){$$('button',g).forEach(function(x){x.classList.remove('on')});b.classList.add('on');set(k,b.textContent)}})});
+
+$$('[data-stars]').forEach(function(g){
+  var k=g.dataset.stars,h='';
+  for(var i=1;i<=5;i++)h+='<button type="button" data-v="'+i+'" aria-label="'+i+' de 5">'+STAR+'</button>';
+  h+='<span class="lbl"></span>';
+  if(g.dataset.na)h+='<button type="button" class="na">'+g.dataset.na+'</button>';
+  g.innerHTML=h;
+  var lbl=$('.lbl',g),na=$('.na',g);
+  $$('button[data-v]',g).forEach(function(b){b.onclick=function(){var v=+b.dataset.v;$$('button[data-v]',g).forEach(function(x){x.classList.toggle('on',+x.dataset.v<=v)});lbl.textContent=LBL[v];if(na)na.classList.remove('on');set(k,v)}});
+  if(na)na.onclick=function(){$$('button[data-v]',g).forEach(function(x){x.classList.remove('on')});lbl.textContent='';na.classList.add('on');set(k,null)};
+});
+
+var nps=$('#nps');for(var i=0;i<=10;i++){var b=document.createElement('button');b.type='button';b.textContent=i;nps.appendChild(b)}
+$$('button',nps).forEach(function(b){b.onclick=function(){$$('button',nps).forEach(function(x){x.classList.remove('on')});b.classList.add('on');set('notaGeral',+b.textContent)}});
+
+$('#f').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var falta=REQ.filter(function(k){return !(k in R)});
+  if(falta.length){falta.forEach(function(k){sec(k).classList.add('miss')});$('#msg').textContent='Faltou responder '+(falta.length===1?'1 pergunta':falta.length+' perguntas')+' (marcadas em vermelho).';sec(falta[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+  var btn=$('#send');btn.disabled=true;btn.textContent='Enviando…';$('#msg').textContent='';
+  var body=Object.assign({acao:'avaliacao',positivos:$('#positivos').value,negativos:$('#negativos').value},R);
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)})
+   .then(function(r){return r.json()})
+   .then(function(j){if(!j||!j.ok)throw new Error((j&&j.erro)||'Não foi possível enviar.');
+     try{localStorage.setItem('sc-avaliacao-2026','1')}catch(e){}
+     $('#f').hidden=true;$('#done').hidden=false;$('#pg').style.width='100%';window.scrollTo({top:0,behavior:'smooth'})})
+   .catch(function(e){$('#msg').textContent=e.message+' Verifique a internet e tente de novo.';btn.disabled=false;btn.textContent='Enviar avaliação'});
+});
+
+$('#again').onclick=function(e){e.preventDefault();location.reload()};
+try{if(localStorage.getItem('sc-avaliacao-2026')){$('#f').hidden=true;$('#done').hidden=false;$('#done p').textContent='Você já enviou sua avaliação deste aparelho. Obrigado!'}}catch(e){}
+})();
+</script>
+</body></html>
