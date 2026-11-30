@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Avaliação · Supercopa AFC 2026</title>
-<meta name="description" content="Conte pra gente como foi a Supercopa 2026. Leva 2 minutos.">
+<meta name="description" content="Conte pra gente como foi a Supercopa 2026. Leva 3 minutos.">
 <meta property="og:title" content="Avalie a Supercopa AFC 2026">
-<meta property="og:description" content="Representantes e atletas: conte pra gente como foi. Leva 2 minutos.">
+<meta property="og:description" content="Representantes e atletas: conte pra gente como foi. Leva 3 minutos.">
 <meta property="og:image" content="https://www.supercopaafc.com.br/novo/icone-512.png">
 <meta name="theme-color" content="#0f2462">
 <link rel="icon" href="novo/icone.png">
@@ -60,6 +60,7 @@ select:focus,textarea:focus{outline:none;border-color:var(--royal);background:#f
 .done h2{font:italic 800 34px/1 "Barlow Condensed";text-transform:uppercase;color:var(--navy);margin-top:10px}
 .done p{color:var(--mute);margin-top:10px}
 .done a{display:inline-block;margin-top:18px;color:var(--royal);font-weight:700;font-size:14px}
+.grp{font:700 11px Inter;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:6px 4px -4px}
 .foot{text-align:center;color:var(--mute);font-size:12px}
 [hidden]{display:none!important}
 </style></head>
@@ -69,7 +70,7 @@ select:focus,textarea:focus{outline:none;border-color:var(--royal);background:#f
   <img src="novo/logo-branco.png" alt="Supercopa AFC">
   <span class="tag">Supercopa 2026 · Representantes e atletas</span>
   <h1>Como foi a sua <em>Supercopa?</em></h1>
-  <p>Sua opinião ajuda a fazer a edição 2027 ainda melhor. São 2 minutos, quase tudo com um toque. As respostas são anônimas.</p>
+  <p>Sua opinião ajuda a fazer a edição 2027 ainda melhor. São 3 minutos, quase tudo com um toque. As respostas são anônimas.</p>
 </div></header>
 
 <main>
@@ -86,48 +87,92 @@ select:focus,textarea:focus{outline:none;border-color:var(--royal);background:#f
     <select id="equipe"><option value="">Escolha a equipe</option></select>
   </section>
 
+  <div class="grp">Avalie de 1 a 5 estrelas</div>
+
+  <section class="q" data-k="organizacao" data-req>
+    <h2><span class="nm">3</span>Organização geral</h2>
+    <p class="sub">Planejamento, cumprimento dos horários e condução do evento.</p>
+    <div class="stars" data-stars="organizacao"></div>
+  </section>
+
+  <section class="q" data-k="comunicacao" data-req>
+    <h2><span class="nm">4</span>Comunicação antes do torneio</h2>
+    <p class="sub">Regulamento, horários e avisos.</p>
+    <div class="stars" data-stars="comunicacao"></div>
+  </section>
+
   <section class="q" data-k="acolhimento" data-req>
-    <h2><span class="nm">3</span>Acolhimento</h2>
+    <h2><span class="nm">5</span>Acolhimento</h2>
     <p class="sub">Recepção, atenção da organização e como sua equipe foi tratada.</p>
     <div class="stars" data-stars="acolhimento"></div>
   </section>
 
+  <section class="q" data-k="alojamento" data-req>
+    <h2><span class="nm">6</span>Alojamento</h2>
+    <p class="sub">Conforto, limpeza e organização.</p>
+    <div class="stars" data-stars="alojamento" data-na="Não usei"></div>
+  </section>
+
+  <section class="q" data-k="arbitragem" data-req>
+    <h2><span class="nm">7</span>Arbitragem</h2>
+    <p class="sub">Critério, postura e condução dos jogos.</p>
+    <div class="stars" data-stars="arbitragem"></div>
+  </section>
+
   <section class="q" data-k="videoCheck" data-req>
-    <h2><span class="nm">4</span>Vídeo check</h2>
+    <h2><span class="nm">8</span>Vídeo check</h2>
     <p class="sub">Funcionamento e confiança no sistema de revisão por vídeo.</p>
     <div class="stars" data-stars="videoCheck" data-na="Não usei"></div>
   </section>
 
+  <section class="q" data-k="formato" data-req>
+    <h2><span class="nm">9</span>Formato do campeonato</h2>
+    <p class="sub">Fase de grupos e mata-mata com sorteio.</p>
+    <div class="stars" data-stars="formato"></div>
+  </section>
+
+  <section class="q" data-k="appSite" data-req>
+    <h2><span class="nm">10</span>App e site</h2>
+    <p class="sub">Placar, tabela e informações em tempo real.</p>
+    <div class="stars" data-stars="appSite" data-na="Não usei"></div>
+  </section>
+
+  <section class="q" data-k="transmissao" data-req>
+    <h2><span class="nm">11</span>Transmissão ao vivo</h2>
+    <p class="sub">Qualidade da imagem, narração e acesso.</p>
+    <div class="stars" data-stars="transmissao" data-na="Não assisti"></div>
+  </section>
+
   <section class="q" data-k="bebidasCoroa" data-req>
-    <h2><span class="nm">5</span>Bebidas da Coroa</h2>
+    <h2><span class="nm">12</span>Bebidas da Coroa</h2>
     <p class="sub">Atendimento, variedade e preço.</p>
     <div class="stars" data-stars="bebidasCoroa" data-na="Não consumi"></div>
   </section>
 
   <section class="q" data-k="pizzariaExpress" data-req>
-    <h2><span class="nm">6</span>Pizzaria Express</h2>
+    <h2><span class="nm">13</span>Pizzaria Express</h2>
     <p class="sub">Qualidade, atendimento e preço.</p>
     <div class="stars" data-stars="pizzariaExpress" data-na="Não consumi"></div>
   </section>
 
   <section class="q" data-k="melhorEstrutura" data-req>
-    <h2><span class="nm">7</span>A estrutura da Supercopa é a melhor do Espírito Santo?</h2>
+    <h2><span class="nm">14</span>A estrutura da Supercopa é a melhor do Espírito Santo?</h2>
     <div class="opt" data-single="melhorEstrutura"><button type="button">Sim, é a melhor</button><button type="button">Uma das melhores</button><button type="button">Não</button></div>
   </section>
 
   <section class="q" data-k="notaGeral" data-req>
-    <h2><span class="nm">8</span>Nota geral da Supercopa 2026</h2>
+    <h2><span class="nm">15</span>Nota geral da Supercopa 2026</h2>
     <div class="nps" id="nps"></div>
     <div class="npsl"><span>0 · Muito ruim</span><span>10 · Excelente</span></div>
   </section>
 
   <section class="q">
-    <h2><span class="nm">9</span>Principais pontos positivos</h2>
+    <h2><span class="nm">16</span>Principais pontos positivos</h2>
     <textarea id="positivos" maxlength="3000" placeholder="O que mais funcionou? (opcional)"></textarea>
   </section>
 
   <section class="q">
-    <h2><span class="nm">10</span>Principais pontos negativos</h2>
+    <h2><span class="nm">17</span>Principais pontos negativos</h2>
     <textarea id="negativos" maxlength="3000" placeholder="O que precisa melhorar para 2027? (opcional)"></textarea>
   </section>
 
@@ -150,7 +195,7 @@ select:focus,textarea:focus{outline:none;border-color:var(--royal);background:#f
 var API='https://hngwasixgyvnvfanpuax.supabase.co/functions/v1/api';
 var EQUIPES=['Alpha Vôlei','CT das Montanhas','CTVA Voleibol','Ctv Aravôlei','ES VÔLEI','Equipe UVI','MS Vôlei','RPB Volei','Super Vôlei','Supra Vôlei','Tiger volley','União vôlei','Outra / organização'];
 var R={}; // respostas
-var REQ=['perfil','equipe','acolhimento','videoCheck','bebidasCoroa','pizzariaExpress','melhorEstrutura','notaGeral'];
+var REQ=['perfil','equipe','organizacao','comunicacao','acolhimento','alojamento','arbitragem','videoCheck','formato','appSite','transmissao','bebidasCoroa','pizzariaExpress','melhorEstrutura','notaGeral'];
 var STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
 var LBL=['','Ruim','Regular','Bom','Muito bom','Excelente'];
 function $(s,c){return (c||document).querySelector(s)}
