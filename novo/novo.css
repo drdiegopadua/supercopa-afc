@@ -531,3 +531,31 @@ html{overflow-x:hidden}body{overflow-x:clip;max-width:100vw}
 .jac-b{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
 .jac-b .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
 @media (max-width:760px){.jac{grid-template-columns:1fr;padding:18px}.jac-a img{width:64px;height:64px}.jac-a h3{font-size:25px}}
+
+/* Resultado final 2026 */
+.rs-pod{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rs-p{background:#fff;border:1.5px solid var(--line);padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rs-p img{width:84px;height:84px;object-fit:contain;margin-bottom:6px}
+.rs-p small{font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:11px;color:var(--mute)}
+.rs-p b{font:700 26px/1 var(--display);text-transform:uppercase;color:var(--navy)}
+.rs-p span{font-size:13px;color:var(--mute)}
+.rs-p.p1{background:linear-gradient(160deg,#0b1f5c,#1b52e0);border-color:#f4c542;border-width:2px}
+.rs-p.p1 small{color:#f4c542}.rs-p.p1 b{color:#fff;font-size:32px}.rs-p.p1 span{color:rgba(255,255,255,.8)}
+.rs-p.p1 img{width:110px;height:110px}
+.rs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rs-j{border:1.5px solid var(--line);background:#fff;padding:14px}
+.rs-j>small{font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--royal)}
+.rs-t{display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--mute)}
+.rs-t img{width:30px;height:30px;object-fit:contain}
+.rs-t span{flex:1;min-width:0;font-weight:600}
+.rs-t b{font:700 24px var(--display)}
+.rs-t.w{color:var(--navy)}.rs-t.w span{font-weight:800}
+.rs-j p{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.rs-ch{display:block;width:100%;max-width:640px;margin:0 auto;height:auto}
+.rs-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.rs-2 h3{margin:4px 0 10px}
+.rs-li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rs-li b{font-size:24px;width:30px;text-align:center}
+.rs-li strong{display:block}.rs-li small{color:var(--mute)}
+.rs-li.on strong{font-size:18px}
+@media (max-width:760px){.rs-pod{grid-template-columns:repeat(2,minmax(0,1fr))}.rs-p.p1{grid-column:1/-1}}

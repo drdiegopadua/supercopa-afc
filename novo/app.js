@@ -24,13 +24,35 @@ const P={};
 const GALERA=[['Bruno Martins','27','RPB Vôlei',75,'39,7'],['Pedro Henrique Caxias','33','Alpha Vôlei',41,'21,7'],['Gabriel Bozzi','10','CT das Montanhas',29,'15,3']];
 function resGalera(){return GALERA.map((g,i)=>`<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.15)"><b style="font-size:26px;width:34px;text-align:center">${['🥇','🥈','🥉'][i]}</b><div><strong style="display:block;font-size:${i?16:19}px">${escH(g[0])} · nº ${g[1]}</strong><small style="opacity:.8">${escH(g[2])} · ${g[3]} votos (${g[4]}%)</small></div></div>`).join('')}
 
+/* ===== Supercopa 2026 · resultado final (dados fixos: a edição acabou) ===== */
+const ESC={'Equipe UVI':'equipe-uvi','ES VÔLEI':'es-volei','União vôlei':'uniao-volei','CTVA Voleibol':'ctva-voleibol','Super Vôlei':'super-volei','CT das Montanhas':'ct-das-montanhas','RPB Volei':'rpb-volei','Supra Vôlei':'supra-volei'};
+const NOMEQ={'ES VÔLEI':'ES Vôlei','União vôlei':'União Vôlei','RPB Volei':'RPB Vôlei'};
+const nq=t=>NOMEQ[t]||t, escI=t=>`<img src="novo/escudos/${ESC[t]}.png" alt="" loading="lazy">`;
+const MM=[['Final','ES VÔLEI','Equipe UVI',[[23,25],[20,25]]],['Semifinal 1','ES VÔLEI','União vôlei',[[20,25],[25,16],[15,12]]],['Semifinal 2','Equipe UVI','CTVA Voleibol',[[25,19],[25,16]]],['Quartas 1','Super Vôlei','ES VÔLEI',[[14,25],[23,25]]],['Quartas 2','União vôlei','CT das Montanhas',[[25,19],[25,22]]],['Quartas 3','Equipe UVI','RPB Volei',[[25,16],[25,16]]],['Quartas 4','Supra Vôlei','CTVA Voleibol',[[22,25],[15,25]]]];
+const QUIZ=[['Igor','40 de 40 · 4min16s'],['Felipe Eugênio Cock Moreno','40 de 40 · 13min40s'],['Lucas da Silva Correa','39 de 40 · 3min06s']];
+const MED=['🥇','🥈','🥉'];
+const rsLi=(arr,f)=>arr.map((x,i)=>{const v=f(x);return `<div class="rs-li${i?'':' on'}"><b>${MED[i]}</b><div><strong>${escH(v[0])}</strong><small>${escH(v[1])}</small></div></div>`}).join('');
+function resJogo(j){const sa=j[3].filter(x=>x[0]>x[1]).length,sb=j[3].length-sa,wa=sa>sb;return `<div class="rs-j"><small>${j[0]}</small><div class="rs-t${wa?' w':''}">${escI(j[1])}<span>${escH(nq(j[1]))}</span><b>${sa}</b></div><div class="rs-t${wa?'':' w'}">${escI(j[2])}<span>${escH(nq(j[2]))}</span><b>${sb}</b></div><p>${j[3].map(x=>x[0]+'-'+x[1]).join(' · ')}</p></div>`}
+P.resultado=()=>`
+<section class="sc" style="padding-block:46px 70px"><canvas class="mosaic"></canvas><div class="wrap"><span class="tag">Supercopa 2026 · Vôlei · Resultado final</span><h1 class="h1" style="margin-top:14px">Equipe UVI<br><em>campeã</em></h1><p class="lead" style="margin-top:16px">A Equipe UVI, de Itaperuna (RJ), venceu o ES Vôlei por 2 sets a 0 na final de 29 de novembro, na Quadra Eurico Vieira de Resende, e conquistou o título da 6ª edição.</p></div></section>
+<section class="lt sec"><div class="wrap"><div class="rs-pod">
+ <div class="rs-p p1">${escI('Equipe UVI')}<small>🏆 Campeã</small><b>Equipe UVI</b><span>Itaperuna/RJ</span></div>
+ <div class="rs-p p2">${escI('ES VÔLEI')}<small>🥈 Vice-campeã</small><b>ES Vôlei</b><span>Grande Vitória/ES</span></div>
+ <div class="rs-p p3">${escI('União vôlei')}<small>Semifinalista</small><b>União Vôlei</b><span>Linhares/ES</span></div>
+ <div class="rs-p p3">${escI('CTVA Voleibol')}<small>Semifinalista</small><b>CTVA Voleibol</b><span>Colatina/ES</span></div>
+</div></div></section>
+<section class="cut"><div class="wrap"><div class="sech"><span class="box">Mata-mata</span><h2 class="h2">Placares do <em>domingo</em></h2></div><div class="rs-g">${MM.map(resJogo).join('')}</div></div></section>
+<section class="lt sec"><div class="wrap"><div class="sech"><span class="box">Chaveamento</span><h2 class="h2">Chaveamento <em>final</em></h2></div><img class="rs-ch" src="novo/fotos/chaveamento-2026.webp" alt="Chaveamento final da Supercopa 2026 com a Equipe UVI campeã" loading="lazy"></div></section>
+<section class="cut"><div class="wrap rs-2"><div class="card"><span class="n">Votação do público</span><h3>Destaque da Galera</h3>${rsLi(GALERA,g=>[g[0]+' · nº '+g[1],nq(g[2])+' · '+g[3]+' votos ('+g[4]+'%)'])}</div><div class="card"><span class="n">Quiz da Supercopa</span><h3>Campeões do quiz</h3>${rsLi(QUIZ,q=>[q[0],q[1]])}</div></div></section>
+<section class="lt sec"><div class="wrap" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#transmissao">Rever os jogos</a><a class="btn ghost" href="#galeria">Fotos oficiais</a><a class="btn ghost" href="#jogos">Todos os jogos e a tabela</a></div></section>`;
+
 P.inicio=()=>`
 <section class="sc" style="padding-block:46px 90px"><canvas class="mosaic"></canvas><div class="wrap">
  <span class="tag">#SupercopaAFC · 6ª edição · 2026</span>
  <h1 class="h1" style="margin-top:14px">O maior da<br>Região das <em>Montanhas</em></h1>
  <p class="lead" style="margin-top:18px">Vôlei e basquete em Afonso Cláudio. Placar, classificação e atleta destaque em tempo real, sem taxa de inscrição.</p>
  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><div class="bar-title" style="text-align:left"><b>Basquete · 25 e 26 de julho</b><small>Encerrada · Campeão: São Pedro</small></div><div class="bar-title" style="text-align:left"><b>Vôlei · 28 e 29 de novembro</b><small>Encerrada · Campeão: Equipe UVI</small></div></div>
- <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><span class="btn off">Inscrições encerradas</span><a class="btn ghost" href="#regulamento">Regulamentos</a></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn" href="#resultado">🏆 Resultado 2026</a><a class="btn ghost" href="#transmissao">Rever os jogos</a></div>
 </div></section>
 <div id="aovivo" hidden style="background:#fff;border-bottom:1.5px solid #cfdcf3"></div>
 ${JACARE}
@@ -463,7 +485,7 @@ function scTrackPatroc(plat, rules) {
 
 scTrackPatroc('site',[{sel:'.plmq',local:'home'},{sel:'.plgrid',local:'patrocinadores'}]);
 
-const NAV=[['inicio','Início'],['historia','História'],['times','Times'],['jogos','Jogos / Classificação'],['transmissao','Reprises'],['galeria','Galeria'],['destaque','Destaque da Galera'],['regulamento','Regulamento'],['downloads','Downloads'],['feedback','Feedback'],['patrocinadores','Patrocinadores']];
+const NAV=[['inicio','Início'],['resultado','Resultado 2026'],['historia','História'],['times','Times'],['jogos','Jogos / Classificação'],['transmissao','Reprises'],['galeria','Galeria'],['destaque','Destaque da Galera'],['regulamento','Regulamento'],['downloads','Downloads'],['feedback','Feedback'],['patrocinadores','Patrocinadores']];
 P.chat=()=>`
 <section class="sc" style="padding-block:46px 40px"><canvas class="mosaic"></canvas><div class="wrap"><span class="tag">Supercopa 2026 · Encerrado</span><h1 class="h1" style="margin-top:14px">Chat da<br><em>galera</em></h1><p class="lead" style="margin-top:16px">O chat ficou aberto durante os dois dias de jogos. Obrigado a todo mundo que torceu e conversou com a gente!</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="#destaque">Destaque da Galera</a><a class="btn ghost" href="#transmissao">Rever os jogos</a></div></div></section>`;
 AFTER.chat=()=>{};
@@ -473,7 +495,7 @@ window.addEventListener('hashchange',route);window.addEventListener('resize',()=
 
 (function(){const nav=document.getElementById('nav');if(!nav||typeof NAV==='undefined')return;const by={};NAV.forEach(n=>by[n[0]]=n[1]);
  const lk=k=>'<a href="#'+k+'" data-k="'+k+'">'+by[k]+'</a>';
- nav.innerHTML=['inicio','jogos','times','transmissao','destaque'].map(lk).join('')+'<div class="dd"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false">Mais<i></i></button><div class="dd-menu" role="menu">'+['historia','galeria','regulamento','downloads','patrocinadores','feedback'].map(lk).join('')+'<a href="https://drdiegopadua.github.io/supercopa-app/" target="_blank" rel="noopener">App</a></div></div><a class="btn off" href="#inscricao" style="padding:10px 18px">Inscrições encerradas</a>';
+ nav.innerHTML=['inicio','resultado','jogos','times','transmissao','destaque'].map(lk).join('')+'<div class="dd"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false">Mais<i></i></button><div class="dd-menu" role="menu">'+['historia','galeria','regulamento','downloads','patrocinadores','feedback'].map(lk).join('')+'<a href="https://drdiegopadua.github.io/supercopa-app/" target="_blank" rel="noopener">App</a></div></div><a class="btn off" href="#inscricao" style="padding:10px 18px">Inscrições encerradas</a>';
  const dd=nav.querySelector('.dd'),bt=nav.querySelector('.dd-btn');
  const set=o=>{dd.classList.toggle('open',o);bt.setAttribute('aria-expanded',o)};
  bt.onclick=e=>{e.stopPropagation();set(!dd.classList.contains('open'))};
@@ -489,7 +511,7 @@ window.addEventListener('hashchange',route);window.addEventListener('resize',()=
  const nav=document.getElementById('nav');if(!nav)return;
  const IC={chat:'<path d="M4 5h16v11H9l-5 4z"/>',jogos:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',destaque:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"/>',transmissao:'<circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.5 4.5a10.6 10.6 0 000 15M19.5 4.5a10.6 10.6 0 010 15"/>',regulamento:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',galeria:'<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/>',downloads:'<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>',numeros:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',historia:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',patrocinadores:'<path d="M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z"/>',feedback:'<path d="M4 5h16v11H9l-5 4z"/>',app:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'};
  const G=[
-  {t:'Torneio',i:[['jogos','Jogos e classificação','Placar, tabela e mata-mata'],['destaque','Destaque da Galera','Os mais votados pelo público'],['chat','Chat da galera','Encerrado · obrigado pela torcida'],['transmissao','Reprises','Reveja os jogos no YouTube'],['regulamento','Regulamento','Regras e PDF para baixar']]},
+  {t:'Torneio',i:[['resultado','Resultado 2026','Equipe UVI campeã · placares e premiados'],['jogos','Jogos e classificação','Placar, tabela e mata-mata'],['destaque','Destaque da Galera','Os mais votados pelo público'],['chat','Chat da galera','Encerrado · obrigado pela torcida'],['transmissao','Reprises','Reveja os jogos no YouTube'],['regulamento','Regulamento','Regras e PDF para baixar']]},
   {t:'Mídia',i:[['galeria','Galeria','Fotos oficiais do evento'],['downloads','Downloads','Wallpapers e regulamentos']]},
   {t:'Sobre',i:[['historia','História','Edições e campeões'],['numeros','Números da Supercopa','Crescimento, impacto e audiência'],['patrocinadores','Patrocinadores','Quem apoia a Supercopa'],['feedback','Feedback','Conte como foi'],['app','App Supercopa','Quiz, notícias e ao vivo','https://drdiegopadua.github.io/supercopa-app/']]}
  ];
