@@ -559,3 +559,41 @@ html{overflow-x:hidden}body{overflow-x:clip;max-width:100vw}
 .rs-li strong{display:block}.rs-li small{color:var(--mute)}
 .rs-li.on strong{font-size:18px}
 @media (max-width:760px){.rs-pod{grid-template-columns:repeat(2,minmax(0,1fr))}.rs-p.p1{grid-column:1/-1}}
+
+/* Supercopa 2027 · lista de interesse */
+.b27{background:linear-gradient(90deg,#f4c542,#ffd96a);color:#0b1f5c}
+.b27 .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:16px}
+.b27 small{display:block;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.b27 b{font:700 22px/1.1 var(--display);text-transform:uppercase}
+.b27 .btn{background:#0b1f5c;color:#fff;border-color:#0b1f5c}
+.f27w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.f27i p{color:#4a5a80;margin-top:12px}
+.f27l{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.f27l li{padding-left:28px;position:relative;font-weight:600}.f27l li:before{content:"★";position:absolute;left:0;color:#e0a800}
+.f27{background:#fff;border:1.5px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:14px}
+.f27 label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13px;color:var(--navy)}
+.f27 input,.f27 select,.f27 textarea{font:500 16px var(--body,inherit);padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#f7f9fe;color:#0d1b3d;min-height:46px;width:100%}
+.f27 input:focus,.f27 select:focus,.f27 textarea:focus{outline:none;border-color:var(--royal);background:#fff}
+.f27 .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f27 .ck{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;color:#33466f}
+.f27 .ck input{width:22px;min-height:22px;height:22px;flex-shrink:0;margin-top:1px}
+.f27m{color:#d33;font-weight:600;min-height:20px;margin:0}
+.f27.ok{text-align:center;align-items:center}.f27.ok b{font:700 28px var(--display);text-transform:uppercase;color:var(--navy)}
+@media (max-width:760px){.f27w{grid-template-columns:1fr;gap:20px}.f27 .f2{grid-template-columns:1fr}}
+/* Patrocinadores · números 2026 */
+.pnum{background:linear-gradient(160deg,#0b1f5c,#1b52e0);color:#fff;padding-block:48px}
+.pnum .pnh{max-width:720px}.pnum .pnh p{color:rgba(255,255,255,.85);margin-top:10px}
+.pnum .h2{color:#fff}.pnum .box{color:#f4c542;border-color:rgba(244,197,66,.6)}
+.pgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.pk{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:18px}
+.pk b{display:block;font:700 40px/1 var(--display);color:#f4c542}
+.pk span{display:block;margin-top:6px;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+.pk small{display:block;margin-top:2px;color:rgba(255,255,255,.75);font-size:13px}
+.pst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.pst div{background:#fff;color:#0b1f5c;padding:16px}
+.pst b{display:block;font:700 32px/1 var(--display);color:#e0a800}.pst span{display:block;font-weight:800;margin-top:4px}.pst small{color:#5d6b8a}
+.pcta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;background:#f4c542;color:#0b1f5c;padding:18px 20px}
+.pcta b{display:block;font:700 24px/1.1 var(--display);text-transform:uppercase}.pcta span{display:block;margin-top:4px;max-width:560px}
+.pcta .btn{background:#0b1f5c;color:#fff;border-color:#0b1f5c}
+@media (max-width:760px){.pgr,.pst{grid-template-columns:1fr 1fr}.pk b{font-size:32px}}
+@media (max-width:420px){.pgr,.pst{grid-template-columns:1fr}}
